@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='confirm_payment.css') }}">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+
+
+<!-- Top Bar -->
+<div class="topbar">
+    <span class="logo">Confirmation of Funds Transfer</span>
+    <form action="/logout" method="get">
+        <button class="logout-btn">Logout</button>
+    </form>
+</div>
+
+<div class="confirm-container">
+
+    
+    <!-- LEFT PANEL -->
+    <div class="left-panel fade-in">
+        <div class="risk-banner">
+            <span class="risk-icon">⚠️</span>
+            <span class="risk-text-title">Risky Transaction Detected</span>
+        </div>
+
+
+        <!-- <p id="riskText" class="risk-text">  </p> -->
+
+        <div class="txn-details">
+            <p class="risk-note">
+                ⚠️ This merchant has been flagged for suspicious activity.
+            </p>
+            <p class="risk-note">
+                    Please review details carefully before proceeding.
+            </p>
+
+            <p><span>Merchant UPI</span><br>
+                <b>{{ session['pending_txn']['merchant_upi'] }}</b>
+            </p>
+
+            <p><span>Amount</span><br>
+                ₹ <b>{{ session['pending_txn']['amount'] }}</b>
+            </p>
+        </div>
+
+        <form method="post" class="action-buttons">
+            <button class="btn confirm" name="action" value="confirm">
+                Proceed Anyway
+            </button>
+
+            <button class="btn cancel" name="action" value="cancel">
+                Cancel Transaction
+            </button>
+        </form>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel slide-in">
+        <div class="bg-glow glow-1"></div>
+        <div class="bg-glow glow-2"></div>
+
+        <!-- Awareness Image -->
+        <div class="floating-visual">
+            
+            <img
+                src="https://img.freepik.com/free-vector/smartphone-with-magnifying-glass_24877-76531.jpg?semt=ais_user_personalization&w=740&q=80"
+                alt="Fraud Awareness"
+            >
+        </div>
+
+
+        <!-- Awareness Content -->
+        <div class="rules-container">
+
+             <div class="rule-card">
+                <span class="icon">🎯</span>
+                <div>
+                    <h3>Why Confirmation Matters?</h3>
+                    <!-- <p>This merchant has a history of suspicious transactions.</p> -->
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <span class="icon">🔍</span>
+                <div>
+                    <h4>Verify Before Paying</h4>
+                    <p>Fraudsters often impersonate genuine merchants using fake UPI IDs.</p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <span class="icon">⚠️</span>
+                <div>
+                    <h4>High Risk Transaction</h4>
+                    <p>This merchant has a history of suspicious transactions.</p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <span class="icon">🔐</span>
+                <div>
+                    <h4>Your Security Comes First</h4>
+                    <p>Confirming helps protect your money and digital identity.</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Lottie Animation -->
+        <lottie-player
+            id="riskAnimation"
+            data-status="{{ txn_status }}"
+            background="transparent"
+            speed="1"
+            loop
+            autoplay>
+        </lottie-player>
+
+    </div>
+
+
+</div>
+
+<script src="{{ url_for('static', filename='javascript/confirm_payment.js') }}"></script>
+</body>
+</html>

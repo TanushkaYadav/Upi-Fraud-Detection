@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>User Analytics</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='analytics.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+</head>
+
+<body>
+
+
+
+
+<div class="overlay">
+
+<div class="analytics-header">
+<h1>User Transaction Analytics</h1>
+<button type="button" class="export-btn" onclick="exportPDF()">Export PDF</button>
+
+<!-- <a href="/dashboard" class="back-link">⬅ Back to Dashboard</a> -->
+<form action="/dashboard" method="get">
+    <button class="back-link">⬅ Back to Dashboard</button>
+</form>
+<form action="/logout" method="get">
+    <button class="logout-btn">Logout</button>
+</form>
+
+</div>
+
+
+<!-- KPI CARDS -->
+<div class="kpi-container">
+
+<div class="kpi-card">
+<div class="kpi-title">Total Transactions</div>
+<div class="kpi-value" id="totalTxn">0</div>
+</div>
+
+<div class="kpi-card">
+<div class="kpi-title">Safe</div>
+<div class="kpi-value" id="safeTxn">0</div>
+</div>
+
+<div class="kpi-card">
+<div class="kpi-title">Risky</div>
+<div class="kpi-value" id="riskyTxn">0</div>
+</div>
+
+<div class="kpi-card">
+<div class="kpi-title">Cancelled</div>
+<div class="kpi-value" id="cancelTxn">0</div>
+</div>
+
+</div>
+
+
+
+<div class="chart-container">
+
+<div class="chart-box">
+<h3>Transaction Distribution</h3>
+
+<div class="chart-wrapper">
+<canvas id="pieChart"></canvas>
+</div>
+
+</div>
+
+<div class="chart-box">
+
+<div class="trend-buttons">
+<button onclick="showAmount()">Amount Trend</button>
+<button onclick="showCount()">Transaction Count</button>
+</div>
+
+<div class="chart-wrapper">
+<canvas id="barChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+
+
+<h2 class="table-title">Merchant Analytics</h2>
+
+
+
+<table class="analytics-table">
+
+<thead>
+<tr>
+<th>Merchant UPI</th>
+<th>SAFE</th>
+<th>RISKY</th>
+<th>CANCELLED</th>
+<th>Total Amount</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% set merchants = {} %}
+
+{% for txn in transactions %}
+
+{% set m = txn.merchant_upi %}
+
+{% if m not in merchants %}
+{% set _ = merchants.update({m:{'SAFE':0,'RISKY':0,'CANCELLED':0,'amount':0}}) %}
+{% endif %}
+
+{% set _ = merchants[m].update({txn.status: merchants[m][txn.status] + 1}) %}
+{% set _ = merchants[m].update({'amount': merchants[m]['amount'] + txn.amount}) %}
+
+{% endfor %}
+
+{% for merchant,data in merchants.items() %}
+
+<tr>
+<td>{{merchant}}</td>
+<td>{{data.SAFE}}</td>
+<td>{{data.RISKY}}</td>
+<td>{{data.CANCELLED}}</td>
+<td>{{data.amount}}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+let transactions = {{transactions|tojson}};
+let username = "{{session['user']['mobile']}}";
+</script>
+
+<script src="{{ url_for('static', filename='javascript/analytics.js') }}"></script>
+
+
+
+
+
+
+
+
+</body>
+</html>

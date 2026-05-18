@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View User History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='view_user_history.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <a href="/admin_dashboard" class="btn back-btn">⬅ Back to Dashboard</a>
+    <a href="/admin_logout" class="btn logout-btn">Logout</a>
+</div>
+
+<div class="container">
+
+    <h1 class="title">🔍 User Transaction History</h1>
+
+    <!-- SEARCH FORM -->
+    <form method="POST" class="search-box">
+        <input type="text" name="upi" placeholder="Enter User Mobile / UPI" required>
+        <br><br><br>
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- ================= INFO CARDS ================= -->
+    {% if not transactions %}
+    <div class="info-cards">
+
+        <div class="info-card">
+            <h3>🏛️ Banking Acts</h3>
+            <p>📜 RBI Guidelines ensure secure digital payments<br>
+            🔐 Banking Regulation Act protects users<br>
+            💳 Safe and authorized transactions only</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🏦 Transaction Rules</h3>
+            <p>⚡ Real-time processing (UPI)<br>
+            📊 Daily transaction limits apply<br>
+            🧾 Every transaction is logged securely</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🚨 UPI Fraud Awareness</h3>
+            <p>⚠️ Never share OTP or PIN<br>
+            🕵️ Fraud detection monitors risky activity<br>
+            📉 Suspicious transactions are flagged</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🧑‍💼 Customer Verification</h3>
+            <p>🪪 KYC verification mandatory<br>
+            📧 Email OTP authentication<br>
+            🔒 Secure identity validation system</p>
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <div id="lottieSection" class="lottie-container">
+
+        <lottie-player
+            src="/static/lottie/search.json"
+            background="transparent"
+            speed="1"
+            loop
+            autoplay>
+        </lottie-player>
+
+        <div class="lottie-text">
+            <h1 class="hero-title">🔐 Secure UPI Monitoring System</h1>
+            <h2 class="typing-text"></h2>
+        </div>
+
+    </div>
+
+
+
+
+    {% endif %}
+
+    {% if user %}
+    <!-- USER DETAILS -->
+    <div class="user-card">
+        <h3>👤 User Details</h3>
+        <p><b>Name:</b> {{ user.name }}</p>
+        <p><b>Email:</b> {{ user.email }}</p>
+        <p><b>Mobile:</b> {{ user.mobile }}</p>
+    </div>
+    {% endif %}
+
+    {% if transactions %}
+
+    <!-- ================= FILTER BAR ================= -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="ALL">All</button>
+        <button class="filter-btn safe-btn" data-filter="SAFE">SAFE</button>
+        <button class="filter-btn risky-btn" data-filter="RISKY">RISKY</button>
+        <button class="filter-btn cancel-btn" data-filter="CANCELLED">CANCELLED</button>
+
+        <button class="filter-btn" id="exportCSV">⬇ Export CSV</button>
+        <button class="filter-btn" id="exportPDF">⬇ Export PDF</button>
+
+        <p>From:</p><input type="date" id="fromDate" class="filter-btn">
+        <p>To:</p><input type="date" id="toDate" class="filter-btn">
+        <button class="filter-btn" id="applyDate">Apply Date</button>
+    </div>
+
+
+    <!-- ================= PAGINATION ================= -->
+    <div class="pagination">
+        <button id="prevPage">⬅ Prev</button>
+        <span id="pageInfo"></span>
+        <button id="nextPage">Next ➡</button>
+    </div>
+    <br><br>
+
+
+    <!-- ================= TABLE ================= -->
+    <div class="table-card">
+        <table id="historyTable">
+            <tr>
+                <th>ID</th>
+                <th>Sender UPI</th>
+                <th>Merchant UPI</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+
+            {% for t in transactions %}
+            <tr>
+                <td>#{{ t.transaction_id }}</td>
+                <td>{{ t.sender_upi }}</td>
+                <td>{{ t.merchant_upi }}</td>
+                <td>₹{{ t.amount }}</td>
+                <td class="{{ t.status }}">{{ t.status }}</td>
+                <td>{{ t.timestamp.strftime("%Y-%m-%d") }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+
+
+    <!-- ================= MODAL ================= -->
+    <div id="txnModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">×</span>
+            <h2>Transaction Details</h2>
+
+            <p><b>ID:</b> <span id="m-id"></span></p>
+            <p><b>Sender:</b> <span id="m-sender"></span></p>
+            <p><b>Merchant:</b> <span id="m-merchant"></span></p>
+            <p><b>Amount:</b> ₹<span id="m-amount"></span></p>
+            <p><b>Status:</b> <span id="m-status"></span></p>
+            <p><b>Date:</b> <span id="m-date"></span></p>
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='javascript/view_user_history.js') }}"></script>
+</body>
+</html>

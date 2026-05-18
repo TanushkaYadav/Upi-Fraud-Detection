@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UPI Secure Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<!-- LEFT PANEL -->
+<div class="left">
+    <h1>UPI SecurePay 💳</h1>
+    <p>Fast • Secure • Smart Transactions</p>
+
+    <div class="features">
+        <div>⚡ OTP Based Login</div>
+        <div>🛡 Fraud Detection System</div>
+        <div>📊 Transaction Analytics</div>
+    </div>
+
+    <img src="{{ url_for('static', filename='images/user_login_img.png') }}" alt="login">
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right">
+
+    <div class="login-box">
+        <h2>Welcome Back 👋</h2>
+        <p class="subtitle">Login using OTP</p>
+
+        <!-- FLASH MESSAGE -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert {{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="post">
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@example.com"
+                   value="{{ session.get('otp_email','') }}" required>
+
+            <button type="submit" name="action" value="send_otp" class="btn">
+                Send OTP
+            </button>
+
+            <!-- TIMER -->
+            {% if session.get("otp_active") %}
+            <div id="timerBox">
+                OTP expires in <span id="timer">60</span>s
+            </div>
+            {% endif %}
+
+            <div class="divider">OR</div>
+
+            <label>Enter OTP</label>
+            <input type="text" name="otp" placeholder="6-digit OTP">
+
+            <button type="submit" name="action" value="login" class="btn success">
+                Login
+            </button>
+
+        </form>
+
+        <p class="register">
+            New user? <a href="/register">Create account</a>
+        </p>
+    </div>
+
+</div>
+```
+
+</div>
+
+<!-- JS -->
+
+<script>
+let time = 60;
+function startTimer(){
+    const timer = document.getElementById("timer");
+    if(!timer) return;
+
+    const interval = setInterval(()=>{
+        time--;
+        timer.innerText = time;
+
+        if(time <= 0){
+            clearInterval(interval);
+            timer.innerText = "Expired";
+        }
+    },1000);
+}
+
+window.onload = startTimer;
+</script>
+
+</body>
+</html>

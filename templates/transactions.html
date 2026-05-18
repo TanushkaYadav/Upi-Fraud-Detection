@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transaction History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='transactions.css') }}">
+
+    <!-- Lottie -->
+    <!-- <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script> -->
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- Header Section -->
+    <div class="header-card">
+        <div class="header-text">
+            <span class="icon">💳</span>
+            <h2>Transaction History</h2>
+            <!-- Blue info bar -->
+            <!-- <div class="header-subbar">
+                Track all your payments in one place
+            </div> -->
+        </div>
+
+        <!-- <img
+            src="https://static.vecteezy.com/system/resources/thumbnails/055/883/700/small_2x/mobile-transfer-isometric-flat-motion-graphic-animation-tiny-people-using-laptop-and-mobile-app-to-do-transaction-on-the-table-video.jpg"
+            alt="Transactions"
+            class="header-image"
+        /> -->
+
+        <div class="header-text">
+            <span class="icon">💳</span>
+            <h2>Track all your payments in one place</h2>
+            <!-- Blue info bar -->
+            <!-- <div class="header-subbar">
+                Track all your payments in one place
+            </div> -->
+        </div>
+
+    </div>
+
+    
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="ALL">All</button>
+        <button class="filter-btn safe-btn" data-filter="SAFE">SAFE</button>
+        <button class="filter-btn risky-btn" data-filter="RISKY">RISKY</button>
+        <button class="filter-btn cancel-btn" data-filter="CANCELLED">CANCELLED</button>
+
+        <div><button class="filter-btn" id="exportCSV">⬇ Export CSV</button></div>
+
+        <p>From:</p><input type="date" id="fromDate" class="filter-btn">
+        <p>To:</p><input type="date" id="toDate" class="filter-btn">
+        <button class="filter-btn" id="applyDate">Apply Date</button>
+        
+    </div>
+
+    <a href="/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+
+    
+
+    <!-- Lottie Animation -->
+    <div class="lottie-container">
+        <div id="transactionLottie"></div>
+    </div>
+
+    {% if transactions %}
+    <div class="table-card">
+        <div class="pagination">
+            <button id="prevPage">⬅ Prev</button>
+            <span id="pageInfo"></span>
+            <button id="nextPage">Next ➡</button>
+        </div>
+
+        
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Merchant UPI</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+
+            {% for t in transactions %}
+            <tr class="row-animate data-row">
+
+                <td>#{{ t.transaction_id }}</td>
+                <td>{{ t.merchant_upi }}</td>
+                <td class="amount">₹{{ t.amount }}</td>
+
+                <td class="
+                    {% if t.status == 'CANCELLED' %}
+                        cancelled
+                    {% elif t.status == 'RISKY' %}
+                        risky
+                    {% else %}
+                        safe
+                    {% endif %}
+                ">
+                    {% if t.status == 'CANCELLED' %}
+                        ❌ CANCELLED
+                    {% elif t.status == 'RISKY' %}
+                        ⚠️ RISKY
+                    {% else %}
+                        ✅ SAFE
+                    {% endif %}
+                </td>
+
+                <td>{{ t.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <p class="no-data">No transactions found.</p>
+    {% endif %}
+
+    <!-- <a href="/dashboard" class="back-btn">⬅ Back to Dashboard</a> -->
+
+</div>
+
+<script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+
+<script src="{{ url_for('static', filename='javascript/transactions.js') }}"></script>
+
+
+
+<!-- Transaction Detail Modal -->
+<div id="txnModal" class="modal-overlay">
+    <div class="modal-card">
+        <span class="modal-close">&times;</span>
+        <h3>Transaction Details</h3>
+        
+
+        <div class="modal-content">
+            <p>
+            <strong>Status:</strong>
+            <span id="m-status" class="status-badge"></span>
+            </p>
+
+            <p><strong>ID:</strong> <span id="m-id"></span></p>
+            <p><strong>Merchant UPI:</strong> <span id="m-merchant"></span></p>
+            <p><strong>Amount:</strong> ₹<span id="m-amount"></span></p>
+            <!-- <p><strong>Status:</strong> <span id="m-status"></span></p> -->
+            <p><strong>Date:</strong> <span id="m-date"></span></p>
+        </div>
+    </div>
+</div>
+<!-- End of Transaction Detail Modal -->
+
+
+
+
+</body>
+</html>

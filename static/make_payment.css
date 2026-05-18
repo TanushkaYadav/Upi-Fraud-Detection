@@ -1,0 +1,226 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* TOP BAR */
+/* .topbar {
+    height: 60px;
+    background: #1f4db8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+
+} */
+
+.logout-btn {
+    background: #ef4444;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(255, 152, 0, 0.45);
+}
+
+
+.logo {
+    width: 400px;
+    height: 550px;
+    max-width: 90%;
+    opacity: 0.9;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+    animation: float 4s ease-in-out infinite;
+    margin-top: 50px;
+}
+
+
+.container {
+    width: 85%;
+    height: 80vh;
+    background: #ffffff;
+    display: flex;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* LEFT */
+.left-panel {
+    width: 45%;
+    padding: 40px;
+    background: #f9fbff;
+}
+
+.left-panel h2 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 27px;
+}
+
+.left-panel label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 25px;
+}
+
+.left-panel input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 22px;
+}
+
+.left-panel button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.left-panel button:hover {
+    background: #1e4fd8;
+}
+
+
+.upi-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.scan-btn {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.scan-btn:hover {
+    background: #5a4dcf;
+}
+
+
+.back-link {
+    display: inline-block;
+    margin-top: 26px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.back-link:hover {
+    color: #2563eb;
+}
+
+/* RIGHT */
+.right-panel {
+    width: 55%;
+    padding: 40px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+}
+
+.right-panel h2 {
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.info-box {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.note {
+    background: rgba(255, 200, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+.info-illustration {
+    margin-top: auto;            /* pushes it to bottom */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.info-illustration img {
+    width: 600px;
+    height: 350px;
+    max-width: 90%;
+    opacity: 0.9;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+    animation: float 4s ease-in-out infinite;
+}
+
+/* subtle floating animation */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+
+.info-illustration lottie-player {
+    width: 350px;
+    height: 260px;
+    filter: drop-shadow(0 12px 25px rgba(0,0,0,0.35));
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+.flash {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.flash.danger {
+    background: #ffeded;
+    color: #b30000;
+}
+.flash.success {
+    background: #e6ffed;
+    color: #006600;
+}
+

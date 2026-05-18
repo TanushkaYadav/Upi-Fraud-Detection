@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Admin Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_register.css') }}">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- LEFT INFO PANEL -->
+    <div class="info-panel">
+        <h1>Admin Setup 🛡</h1>
+        <p>Create a secure admin account to manage the system.</p>
+
+   
+        <div class="feature-stack">
+            <div class="feature-card active">⚡Monitor transactions</div>
+            <div class="feature-card active">🛡 Manage users</div>
+            <div class="feature-card active">📱Fraud detection controls</div>
+        </div>
+
+        <!-- Floating image -->
+        <div class="floating-image">
+            <img src="{{ url_for('static', filename='images/admin_register.png') }}"
+                alt="Merchant Services">
+        </div>
+
+    </div>
+
+    <!-- RIGHT REGISTER FORM -->
+    <div class="container">
+        <h1>🛡 Create Admin Account</h1>
+        <p class="subtitle">Fill in admin details</p>
+
+
+        <!-- FLASH MESSAGES -->
+        <!-- {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, msg in messages %}
+              <div class="alert {{ category }}">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %} -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, msg in messages %}
+            <div class="alert {{ category }}" data-category="{{ category }}">
+                {{ msg }}
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+
+    <div class="form-card">
+
+        <!-- LEFT SIDE FORM -->
+        <form method="post" id="registerForm" class="form-section">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                required
+                pattern="^[A-Za-z ]{2,}$"
+                title="Name should contain only letters and spaces"
+            >
+
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                required
+                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
+                title="Enter valid email like admin123@gmail.com"
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                required
+            >
+
+            <button type="submit" class="btn-primary">
+                Create Admin Account
+            </button>
+
+        </form>
+
+        <!-- RIGHT SIDE LOTTIE -->
+        <div class="lottie-box">
+
+            <lottie-player
+                src="https://assets3.lottiefiles.com/packages/lf20_49rdyysj.json"
+                background="transparent"
+                speed="1"
+                style="width:400px;height:400px"
+                loop
+                autoplay>
+            </lottie-player>
+
+        </div>
+
+    </div>
+
+    
+
+        <div class="secondary-action">
+            <span>Already have admin account?</span>
+            <a href="/admin_login">Go to Admin Login</a>
+ 
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='javascript/admin_register.js') }}"></script>
+
+<!-- SUCCESS OVERLAY MODAL -->
+<div id="successModal" class="success-overlay hidden">
+    <div class="success-box">
+
+        <!-- Close button -->
+        <span class="modal-close" onclick="closeSuccessModal()">×</span>
+
+        <div class="checkmark">✔</div>
+        <h3>Account Created</h3>
+        <p>You can now log in</p>
+
+    </div>
+</div>
+
+
+
+</body>
+</html>

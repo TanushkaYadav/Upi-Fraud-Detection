@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Become a Merchant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='become_merchant.css') }}">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- LEFT INFO SECTION -->
+    <div class="info-panel">
+
+        <h1>Start accepting UPI payments</h1>
+        <p>Create your merchant profile and receive payments securely across India.</p>
+
+        <!-- Animated feature blocks -->
+        <div class="feature-stack">
+            <div class="feature-card active">⚡Instant UPI payments</div>
+            <div class="feature-card">🛡 Secure & fraud-aware transactions</div>
+            <div class="feature-card">📱 Auto-generated QR code</div>
+        </div>
+
+        <br>
+        <br>
+        <br>
+
+        <!-- Floating image -->
+        <div class="floating-image">
+            <img src="https://cdn-cchkmpj.nitrocdn.com/CJXGnJvCvbQYOSNVvxpLvOYcHhpJDKbH/assets/images/optimized/rev-1b2f391/ossisto.com/wp-content/uploads/2025/01/Essential-Features-to-Consider-in-a-Best-Merchant-Service-Provider.webp"
+                alt="Merchant Services">
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT FORM SECTION -->
+    <div class="container">
+        <h2>🏪 Become a Merchant</h2>
+        <p class="subtitle">
+            Create your merchant profile to receive UPI payments.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-modal-overlay">
+            <div class="flash-modal">
+                {% for category, message in messages %}
+                    <div class="flash-icon">
+                        {% if category == 'success' %}
+                            ✅
+                        {% elif category == 'error' %}
+                            ⚠️
+                        {% else %}
+                            ℹ️
+                        {% endif %}
+                    </div>
+                    <p class="flash-message {{ category }}">{{ message }}</p>
+                {% endfor %}
+                <button class="flash-btn" onclick="closeFlashModal()">OK</button>
+            </div>
+        </div>
+        {% endif %}
+        {% endwith %}
+
+
+
+        <form method="post" class="form-card">
+
+            <label for="category">Merchant Category</label>
+            <select id="category" name="category" required>
+                <option value="" disabled selected>Select merchant category</option>
+                <option>Grocery Stores & Supermarkets</option>
+                <option>Food</option>
+                <option>Gas Stations & Fuel</option>
+                <option>Electronics</option>
+                <option>Clothing Stores</option>
+                <option>Drug Stores & Pharmacies</option>
+                <option>Transportation</option>
+                <option>Utilities</option>
+                <option>Membership Organizations</option>
+                <option>Miscellaneous Stores</option>
+                <option>Travel and Entertainment</option>
+                <option>Business Services</option>
+                <option>Contracted Services</option>
+            </select>
+
+            <label for="merchant_upi">Merchant UPI ID</label>
+            <input
+                type="text"
+                id="merchant_upi"
+                name="merchant_upi"
+                placeholder="9876543210@upi"
+                required
+            >
+            <small class="hint">Registered upi only</small>
+
+            <button type="submit" class="btn-primary">
+                Create Merchant
+            </button>
+        </form>
+
+        <!-- Bottom Lottie Animation -->
+        <div class="merchant-lottie">
+            <div id="merchantAnimation"></div>
+        </div>
+
+
+        <a href="/dashboard" class="back-link">⬅ Back to Dashboard</a>
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+<script src="{{ url_for('static', filename='javascript/become_merchant.js') }}"></script>
+
+
+</body>
+
+</html>

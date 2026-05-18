@@ -1,0 +1,387 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+.page-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* .info-panel {
+    width: 40%;
+    background: #2f80ed;
+    color: white;
+    padding: 60px;
+} */
+
+.info-panel {
+    width: 40%;
+    padding: 60px;
+    color: white;
+
+    background: linear-gradient(-45deg,#1e3a8a,#2563eb,#1d4ed8,#3b82f6);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.info-panel h1 {
+    font-size: 36px;
+}
+
+.info-panel p {
+    font-size: 30px;
+}
+
+
+/* Floating image animation */
+.floating-image {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.floating-image img {
+    width: 100%;
+    max-width: 500px;
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.25));
+    border-radius: 14px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+    100% { transform: translateY(0); }
+}
+
+
+
+.feature-stack {
+    margin-top: 40px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;   /* 👈 spacing between cards */
+}
+
+
+
+.feature-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    padding: 14px 18px;
+    border-radius: 12px;
+    /* margin-bottom: 14px; */
+    font-size: 27px;
+
+    opacity:0.4;
+    transform: translateY(10px);
+
+    animation: cardCycle 6s infinite;
+}
+
+@keyframes cardCycle{
+
+    0%{
+        opacity:0.3;
+        transform:translateY(10px);
+        background:rgba(255,255,255,0.12);
+    }
+
+    30%{
+        opacity:1;
+        transform:translateY(-6px);
+        background:rgba(255,255,255,0.35);
+        box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    60%{
+        opacity:0.6;
+        transform:translateY(4px);
+        background:rgba(255,255,255,0.2);
+    }
+
+    100%{
+        opacity:0.3;
+        transform:translateY(10px);
+        background:rgba(255,255,255,0.12);
+    }
+
+}
+
+.feature-card:nth-child(1){
+    animation-delay: 0s;
+}
+
+.feature-card:nth-child(2){
+    animation-delay: 2s;
+}
+
+.feature-card:nth-child(3){
+    animation-delay: 4s;
+}
+
+.feature-card.active {
+    opacity: 1;
+    transform: translateY(0);
+    background: rgba(255,255,255,0.25);
+}
+
+
+
+.container {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+
+.form-card{
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.form-section{
+    width:55%;
+}
+
+.form-card label {
+    font-weight: bold;
+    margin-top: 15px;
+    display: block;
+    font-size: 21px;
+}
+
+.form-card input {
+    width: 80%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 21px;
+}
+
+.btn-primary {
+    width: 52%;
+    margin-top: 25px;
+    padding: 12px;
+    background: #2f80ed;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 21px;
+}
+
+.btn-primary:hover {
+    background: #1c6cd5;
+    translate: /* Pop Animation: Use to create a popping effect on elements, ideal for buttons and icons. */
+        0 -2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+.pop {
+    animation: pop 0.3s;
+};
+
+
+
+
+.alert {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.alert.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.alert.danger {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+
+/* State dropdown only */
+select.form-control {
+    font-size: 15px;
+    padding: 10px 14px;
+}
+
+select.form-control option {
+    font-size: 15px;
+}
+
+
+
+.lottie-box{
+    width:40%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding-right: 30px;
+}
+
+.lottie-box lottie-player{
+    max-width:320px;
+}
+
+
+.secondary-action {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.secondary-action a {
+    color: #2f80ed;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Shake animation (same logic as login) */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+
+select {
+    width: 52.5%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* input:invalid, select:invalid {
+    border: 2px solid #e74c3c;
+} */
+
+input:valid select:valid{
+    border: 2px solid #2ecc71;
+}
+
+/* SUCCESS OVERLAY */
+.success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.success-box {
+    
+    background: #ffffff;
+    padding: 28px 40px;
+    border-radius: 14px;
+    position: relative;
+    text-align: center;
+    animation: fadeScale 0.35s ease;
+}
+
+.checkmark {
+    font-size: 42px;
+    color: #16a34a;
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    color: #6b7280;
+    background: transparent;
+    border: none;
+    padding: 0;
+    user-select: none;
+}
+
+
+/* .modal-close:hover {
+    color: #111827;
+} */
+
+.modal-close {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.modal-close:hover {
+    transform: rotate(90deg) scale(1.1);
+    color: #ef4444; /* soft red */
+}
+
+.modal-close::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.25);
+    transform: scale(0);
+    transition: transform 0.4s ease;
+}
+
+.modal-close:active::after {
+    transform: scale(1);
+}
+
+
+

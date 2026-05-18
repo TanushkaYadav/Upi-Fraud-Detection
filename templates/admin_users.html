@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_users.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-bg">
+
+<div class="page-wrapper">
+
+    <!-- LEFT PANEL -->
+    <div class="info-panel">
+        <h1 class="main-title">Users & Analytics 
+            <span class="crown-badge">📊</span>
+        </h1>
+        <p class="subtitle">Monitor user transactions and fraud distribution.</p>
+        <a href="/admin_dashboard" class="btn-primary">Back to Dashboard</a>
+
+
+        <h2>User Analytics</h2>
+
+        <!-- USER DROPDOWN -->
+        <div class="form-card">
+            <form method="GET" action="/admin_users">
+                <label>Select User:</label>
+                <select name="user_id">
+                    <option value="">-- Overall System --</option>
+                    {% for user in users %}
+                        <option value="{{ user.user_id }}"
+                        {% if selected_user == user.user_id|string %}selected{% endif %}>
+                            {{ user.name }} ({{ user.email }})
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+                <br>
+                <button class="btn-primary">View</button>
+            </form>
+        </div>
+
+
+        
+
+
+        {% if user_info %}
+        <!-- SELECTED USER INFO -->
+        <div class="form-card">
+            <h3>👤 User Information</h3>
+            <p><b>Name:</b> {{ user_info.name }}</p>
+            <p><b>Email:</b> {{ user_info.email }}</p>
+            <p><b>Mobile:</b> {{ user_info.mobile }}</p>
+            <p><b>Total Transactions:</b> {{ user_stats.total_count or 0 }}</p>
+        </div>
+        {% endif %}
+
+        <br>
+        <br>
+
+        <div class="form-card">
+            <form method="GET" action="/admin_users" class="date-filter">
+                <input type="hidden" name="user_id" value="{{ selected_user or '' }}">
+
+                <label>From:</label>
+                <input type="date" name="from_date" value="{{ request.args.get('from_date','') }}">
+
+                <label>To:</label>
+                <input type="date" name="to_date" value="{{ request.args.get('to_date','') }}">
+
+                <br><br>
+
+                <button class="btn-primary">Filter</button>
+            </form>
+        </div>
+
+
+    </div>
+
+
+
+    <!-- RIGHT PANEL -->
+    <div class="container">
+        <a href="/admin_logout" class="btn-primary logout-btn">Logout</a>
+
+        
+
+
+
+        <div class="stats-cards">
+            <div class="stat-box safe">
+                <h4>SAFE</h4>
+                <p class="counter" data-target="{{ safe_count }}">0</p>
+            </div>
+
+            <div class="stat-box risky">
+                <h4>RISKY</h4>
+                <p class="counter" data-target="{{ risky_count }}">0</p>
+            </div>
+
+            <div class="stat-box cancel">
+                <h4>CANCELLED</h4>
+                <p class="counter" data-target="{{ cancel_count }}">0</p>
+            </div>
+        </div>
+
+
+        <div class="chart-controls">
+            <button id="barBtn" class="btn-bar">Bar Chart</button>
+            <button id="doughnutBtn" class="btn-secondary">Doughnut Chart</button>
+            <button id="exportPdf" class="btn-danger">Export PDF</button>
+        </div>
+
+
+
+        <!-- CHART CARD -->
+        <div class="form-card-chart">
+            <h3>
+                {% if user_info %}
+                    Fraud Distribution - {{ user_info.name }}
+                {% else %}
+                    Overall Fraud Distribution
+                {% endif %}
+            </h3>
+
+            <div class="chart-wrapper">
+                <canvas id="fraudChart"></canvas>
+            </div>
+        </div>
+
+        <br>
+        <!-- <a href="/admin_dashboard" class="btn-primary">Back to Dashboard</a> -->
+
+    </div>
+
+</div>
+
+
+
+
+<script>
+    window.SAFE_COUNT = {{ safe_count | default(0) }};
+    window.RISKY_COUNT = {{ risky_count | default(0) }};
+    window.CANCEL_COUNT = {{ cancel_count | default(0) }};
+
+    // window.FROM_DATE = "{{ request.args.get('from_date') | default('', true) }}";
+    // window.TO_DATE = "{{ request.args.get('to_date') | default('', true) }}";
+
+    window.FROM_DATE = {{ request.args.get('from_date') | tojson }};
+    window.TO_DATE = {{ request.args.get('to_date') | tojson }};
+
+    window.SELECTED_USER = "{{ user_info.name if user_info else 'Overall System' }}";
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="{{ url_for('static', filename='javascript/admin_users.js') }}"></script>
+</body>
+</html>

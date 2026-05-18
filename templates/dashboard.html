@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+    <span class="logo">UPI Dashboard</span>
+    <form action="/logout" method="get">
+        <button class="logout-btn">Logout</button>
+    </form>
+</div>
+
+<div class="dashboard-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <form action="/make_payment" method="get">
+            <button class="side-btn">💸 Make Payment</button>
+        </form>
+
+        <form action="/become_merchant" method="get">
+            <button class="side-btn">🏪 Become Merchant</button>
+        </form>
+
+        <form action="/transactions" method="get">
+            <button class="side-btn">📜 Transaction History</button>
+        </form>
+
+        <form action="/analytics" method="get">
+            <button class="side-btn">📊 Analytics</button>
+        </form>
+
+    </aside>
+
+    <!-- CENTER CONTENT -->
+    <main class="main-content">
+        <div class="card profile-card">
+            <div class="avatar-circle">
+                {{ user.name[0] | upper }}
+            </div>
+
+            <h2 class="welcome-text">
+                Welcome, <span>{{ user.name }}</span> 👋
+            </h2>
+
+            <div class="profile-info">
+                <p><strong>Email</strong><br><span>{{ user.email }}</span></p>
+                <p><strong>Mobile</strong><br><span>{{ user.mobile }}</span></p>
+            </div>
+
+            <div class="risk-badge {{ fraud_risk | lower }}">
+                🛡 Fraud Risk: {{ fraud_risk }}
+            </div>
+
+
+        </div>
+
+
+
+        <div class="stats-row">
+            
+            <!-- <div class="stat-box"> -->
+            
+                <!-- <p><b>Merchant:</b>
+                    {% if merchant %}
+                        <span class="yes">Yes</span>
+                    {% else %}
+                        <span class="no">No</span>
+                    {% endif %}
+                </p> -->
+
+                <div class="kpi-card merchant-card {{ 'yes' if is_merchant else 'no' }}">
+                    <div class="merchant-text">
+                        Merchant
+                        <span>{{ 'YES' if is_merchant else 'NO' }}</span>
+                    </div>
+                </div>
+
+
+
+            <!-- </div> -->
+
+            <div class="kpi-card transactions">
+            <div class="kpi-value" id="txnCount">{{ transaction_count }}</div>
+            <div class="kpi-label">Transactions</div>
+        </div>
+
+        </div>
+
+    </main>
+
+    
+
+
+
+
+
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+        <div class="card">
+            {% if merchant %}
+                <h3>__Your Merchant QR__</h3>
+
+                <img src="/static/merchant_qr/{{ merchant.merchant_upi }}.png"
+                     alt="QR Code">
+
+                <a class="download-btn"
+                   href="/static/merchant_qr/{{ merchant.merchant_upi }}.png"
+                   download>
+                   Download QR
+                </a>
+            {% else %}
+                <p class="muted">You are not a merchant yet.</p>
+            {% endif %}
+        </div>
+    </aside>
+
+</div>
+
+
+<!-- BOTTOM INFO SECTION -->
+    <div class="bottom-section">
+
+        <!-- LEFT INFO -->
+        <div class="bottom-box bottom-left">
+            <h3>Security Tips</h3>
+            <ul>
+                <li>Never share your UPI PIN.</li>
+                <li>Verify receiver before paying.</li>
+                <li>Avoid unknown payment requests.</li>
+            </ul>
+        </div>
+
+        <!-- CENTER LOTTIE -->
+        <div class="bottom-box bottom-center">
+            <lottie-player
+                src="{{ url_for('static', filename='lottie/dashboard.json') }}"
+                background="transparent"
+                speed="1"
+                loop
+                autoplay>
+            </lottie-player>
+        </div>
+
+        <!-- RIGHT INFO -->
+        <div class="bottom-box bottom-right">
+            <h3>Quick Info</h3>
+            <ul>
+                <li>💳 UPI payments are instant</li>
+                <li>🔐 Transactions are encrypted</li>
+                <li>📊 Monitor activity regularly</li>
+            </ul>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages and txn_result %}
+
+<div id="flashModal" class="flash-modal-overlay">
+    <!-- <div class="flash-modal"> -->
+    <div class="flash-modal {{ txn_result|lower }}">
+
+        <div class="flash-icon">⚠️</div>
+        <h3>
+        {% if txn_result == "RISKY" %}
+        Risky transaction completed
+        {% elif txn_result == "SAFE" %}
+        ✅ Payment successful
+        {% elif txn_result == "CANCEL" %}
+        ❌ Transaction cancelled
+        {% endif %}
+        </h3>
+
+
+        <!-- {% for category, message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %} -->
+
+        <button onclick="closeFlashModal()">OK</button>
+    </div>
+</div>
+{% endif %}
+{% endwith %}
+
+
+{% if txn_result == "SAFE" %}
+<div id="safeModal" class="modal-overlay">
+    <div class="modal-card safe">
+        <lottie-player
+            src="{{ url_for('static', filename='lottie/success.json') }}"
+            background="transparent"
+            speed="1"
+            autoplay>
+        </lottie-player>
+
+        <h2>💚 Secure Payment Done</h2>
+        <p>This transaction passed all fraud checks and is safe.</p>
+
+        <button id="closeSafeModal" class="modal-btn">
+            Done
+        </button>
+    </div>
+</div>
+{% endif %}
+
+
+<script src="{{ url_for('static', filename='javascript/dashboard.js') }}"></script>
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+</body>
+</html>

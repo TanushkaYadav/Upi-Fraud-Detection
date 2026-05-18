@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Make Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='make_payment.css') }}">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+</head>
+<body>
+
+<!-- Top Bar -->
+<!-- <div class="topbar">
+    <span class="logo">Confirmation of Funds Transfer</span>
+    <form action="/logout" method="get">
+        <button class="logout-btn">Logout</button>
+    </form>
+</div> -->
+
+    
+<div class="container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+        <h2>Make Payment</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, msg in messages %}
+            <div class="flash {{ category }}">
+                {{ msg }}
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+
+        <form method="POST" action="/make_payment">
+
+            <label>Sender UPI</label>
+            <input type="text" name="sender_upi" value="{{ session.user.mobile }}" readonly>
+
+            <label>Receiver UPI</label>
+            <div class="upi-input-group">
+                <input type="text" id="receiver_upi" name="merchant_upi" placeholder="merchant@upi" required>
+
+                <!-- <button type="button" class="scan-btn" onclick="startScanner()">
+                    📷 Scan QR
+                </button> -->
+
+                <input type="file" id="qrImageInput" accept="image/*" style="display:none;" onchange="scanFromImage(event)">
+
+                <button type="button" class="scan-btn" onclick="document.getElementById('qrImageInput').click()">
+                    🖼 Upload QR
+                </button>
+                
+            </div>
+
+
+            <!-- QR Scanner -->
+            <div id="qr-scanner" style="display:none; margin-top:15px;">
+                <div id="reader" style="width:100%;"></div>
+
+                <button type="button" onclick="stopScanner()" class="scan-btn" style="margin-top:10px;">
+                    ❌ Close Scanner
+                </button>
+            </div>
+
+            <div id="temp-reader" style="display:none;"></div>
+
+
+            <label>Amount (₹)</label>
+            <input type="number" name="amount" placeholder="Enter amount" required>
+
+            <button type="submit">Pay Now</button>
+        </form>
+        <a href="/dashboard" class="back-link">⬅ Back to Dashboard</a>
+
+        <!-- Lottie Animation -->
+        <div class="info-illustration">
+            <lottie-player
+                id="riskAnimation"
+                src="https://assets10.lottiefiles.com/packages/lf20_j1adxtyb.json"
+                background="transparent"
+                speed="1"
+                loop
+                autoplay>
+            </lottie-player>
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+        <h2>Transaction Info</h2>
+
+        <div class="info-box">
+            <p><strong>Status:</strong> Pending</p>
+            <p><strong>Risk Level:</strong> Low</p>
+            <p><strong>Merchant Type:</strong> Registered</p>
+        </div>
+
+        <div class="note">
+            ⚠️ Transactions to flagged merchants will be allowed but marked as high risk.
+        </div>
+
+        <!-- Illustration at bottom -->
+        <div class="info-illustration">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgsDdWO_cM06Ei0_gAzm7cepVUGg_rOYN4ew&s"
+                alt="Secure Transaction">
+            <!-- <img src="https://cdn-icons-png.freepik.com/512/10551/10551890.png"
+               alt="Secure Transaction"> -->
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='javascript/make_payment.js') }}"></script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,606 @@
+
+body {
+    font-family: Arial, sans-serif;
+
+    /* Gradient + Image overlay */
+    background: 
+        linear-gradient(rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.9)),
+        url('/static/images/transactions_img.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+    color: #e5e7eb;
+}
+
+
+/* body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('/static/images/transactions_img.png') center/cover no-repeat;
+    opacity: 0.15;
+    z-index: -1;
+} */
+
+
+
+.page-wrapper {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Header */
+.header-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background:white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    width: 100%;
+
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 162, 255, 0.563);
+    
+}
+
+
+.header-text h2 {
+    margin: 0;
+    font-size: 30px;
+    color: #0f172a;
+}
+
+
+
+/* Blue sub text animation */
+.header-subbar {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 15.5px;
+    font-weight: 500;
+    width: fit-content;
+
+    
+    animation: slideFadeIn 0.6s ease-out forwards;
+    animation-delay: 0.7s;
+    opacity: 0; 
+}
+
+/* Keyframes */
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+
+
+.header-text{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid #ff7043;
+    animation: shake 1.6s infinite;
+    
+}
+
+
+
+.header-text .icon{
+    font-size: 50px;
+    animation: shake 1.6s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+
+
+.header-image {
+    width: 300px;
+    border-radius: 10px;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 162, 255, 0.563);
+}
+
+
+/* 📅 Bigger date input box */
+input[type="date"] {
+    font-size: 21px;      /* text size inside */
+    padding: 10px 14px;   /* bigger height */
+    width: 180px;         /* increase width */
+    border-radius: 8px;
+}
+
+/* 📅 Calendar icon size */
+/* input[type="date"]::-webkit-calendar-picker-indicator {
+    transform: scale(1.4);   
+    cursor: pointer;
+} 
+
+
+
+/* Lottie */
+
+.lottie-container {
+    width: 100vw;                /* take full viewport width */
+    margin-left: calc(-50vw + 50%); /* break out of page-wrapper */
+    min-height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    overflow: visible;
+    z-index: 10;
+}
+
+#transactionLottie {
+    width: 500px;
+    /* height: 300px; */
+    max-width: 90vw;
+}
+
+
+/* Table Card */
+/* .table-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+} */
+
+
+.table-card {
+    background: rgba(255, 255, 255, 0.08);  /* transparent glass */
+    backdrop-filter: blur(12px);
+
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+    border: 1px solid rgba(255,255,255,0.1);
+    /* width: fit-content; */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #e5e7eb;
+    /* padding-right: 20px; */
+}
+
+th {
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+}
+
+/* Row animation */
+.row-animate {
+    animation: fadeUp 0.5s ease-in;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Status colors */
+.safe {
+    color: green;
+    font-weight: bold;
+}
+
+.risky {
+    color: orange;
+    font-weight: bold;
+}
+
+.cancelled {
+    color: red;
+    font-weight: bold;
+}
+
+.amount {
+    font-weight: bold;
+}
+
+/* Back button */
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    background: #007bff;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+
+.back-btn:hover {
+    background: #0056b3;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(255, 152, 0, 0.45);
+}
+
+.no-data {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+
+
+.filter-bar p {
+    margin: 0;
+    font-size: 22px;
+    color: #ffffff;
+    font-weight: 500;
+
+}
+
+
+
+
+/* Hover animation on rows */
+.table-card table tr:not(:first-child) {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.table-card table tr {
+    background: transparent;
+    font-size: 21px;
+}
+
+/* .table-card table tr:not(:first-child):hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    background: #f9fbff;
+} */
+
+
+.table-card table tr:not(:first-child):hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+
+    background: rgba(255, 255, 255, 0.08) !important;  /* 🔥 force override */
+    backdrop-filter: blur(6px);
+}
+
+
+/* My addes */
+.table-card:not(:first-child) {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+.table-card:not(:first-child):hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    background:transparent !important;
+}
+/* Till here */
+
+td {
+    background: transparent !important;
+}
+
+
+
+/* New Changes */
+
+/* Click feedback before modal */
+.table-card table tr:not(:first-child):active {
+    transform: scale(0.98);
+}
+
+
+.modal-card {
+    background: rgba(255, 255, 255, 0.08);   /* glass effect */
+    backdrop-filter: blur(14px);
+
+    width: 420px;
+    max-width: 90%;
+    padding: 22px;
+    border-radius: 14px;
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    animation: modalIn 0.35s ease;
+    position: relative;
+    color: #e5e7eb;   /* text color for dark theme */
+}
+
+.modal-card h3 {
+    color: black
+}
+
+.modal-content p {
+    color: black;
+    font-size: 21px;
+}
+
+.modal-content strong {
+    color: black;
+    font-size: 21px;
+}
+
+.modal-content span {
+    color: black;
+    font-size: 21px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.75); /* dark blur overlay */
+    backdrop-filter: blur(6px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+}
+
+/* Modal smooth appearance */
+.modal-overlay.active .modal-card {
+    animation: modalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* Modal status badge */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.status-badge.SAFE {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.RISKY {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.status-badge.CANCELLED {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.pagination button {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+}
+.pagination button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+.data-row {
+    animation: fadeUp 0.3s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Filter bar */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: #e5e7eb;
+    transition: all 0.25s ease;
+    font-size: 19px;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: #2563eb;
+    color: white;
+    font-size: 20px;
+}
+
+.safe-btn { color: green; }
+.risky-btn { color: orange; }
+.cancel-btn { color: red; }
+
+
+/* Modal overlay */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+
+    background: linear-gradient(
+        135deg,
+        rgba(33, 243, 124, 0.35),
+        rgba(82, 180, 255, 0.25)
+    );
+}
+
+/* Show modal */
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+    background: linear-gradient(
+        135deg,
+        rgba(33, 150, 243, 0.35),
+        rgba(255, 82, 82, 0.25)
+    );
+}
+
+/* Modal card */
+.modal-card {
+    background: white;
+    width: 420px;
+    max-width: 90%;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: modalIn 0.35s ease;
+    position: relative;
+    /* background: linear-gradient(
+        135deg,
+        rgba(33, 150, 243, 0.35),
+        rgba(255, 82, 82, 0.25)
+    ); */
+}
+
+@keyframes modalIn {
+    from {
+        transform: translateY(15px) scale(0.96);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 28px;
+    text-align: left;
+}
+
+/* Close button */
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 22px;
+    cursor: pointer;
+    font-weight: bold;
+
+
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    background: #007bff;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+
+}
+
+.modal-close:hover {
+    background: #0056b3;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(255, 152, 0, 0.45);
+}
+
+
+/* Content */
+.modal-content p {
+    margin: 10px 0;
+    font-size: 18px;
+    /* background: linear-gradient(
+        135deg,
+        rgba(33, 150, 243, 0.35),
+        rgba(255, 82, 82, 0.25)
+    ); */
+}
+
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h2>Welcome, {{ user.name }} 👋</h2>
+        <p class="subtext">Manage your UPI account & transactions</p>
+    </div>
+
+    <!-- User Info Card -->
+    <div class="card">
+        <h3>Profile Details</h3>
+        <ul class="info-list">
+            <li><b>Email:</b> {{ user.email }}</li>
+            <li><b>Mobile:</b> {{ user.mobile }}</li>
+        </ul>
+    </div>
+
+    <!-- Merchant Section -->
+    <div class="card">
+        {% if merchant %}
+            <h3>Your Merchant QR Code</h3>
+
+            <div class="qr-box">
+                <img src="/static/merchant_qr/{{ merchant.merchant_upi }}.png" alt="QR Code">
+                <a class="link-btn"
+                   href="/static/merchant_qr/{{ merchant.merchant_upi }}.png"
+                   download>
+                    Download QR Code
+                </a>
+            </div>
+        {% else %}
+            <p class="muted">You are not a merchant yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Actions -->
+    <div class="card">
+        <h3>Quick Actions</h3>
+
+        <div class="action-grid">
+            <form action="/make_payment" method="get">
+                <button class="primary-btn">Make Payment</button>
+            </form>
+
+            <form action="/become_merchant" method="get">
+                <button class="secondary-btn">Become a Merchant</button>
+            </form>
+
+            <form action="/transactions" method="get">
+                <button class="secondary-btn">Transaction History</button>
+            </form>
+
+            <form action="/logout" method="get">
+                <button class="danger-btn">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+</div>
+
+<script src="{{ url_for('static', filename='javascript/dashboard.js') }}"></script>
+</body>
+</html>

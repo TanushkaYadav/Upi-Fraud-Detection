@@ -1,0 +1,51 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    padding: 40px;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    width: 300px;
+    border-radius: 8px;
+}
+.safe {
+    color: green;
+    font-weight: bold;
+}
+
+.risky {
+    color: orange;
+    font-weight: bold;
+}
+
+.cancelled {
+    color: red;
+    font-weight: bold;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+/* Greyed out cancelled transaction row */
+.cancelled-row {
+    background-color: #f2f2f2;
+    opacity: 0.7;
+}
+
+/* Cancelled status text */
+.cancelled {
+    color: red;
+    font-weight: bold;
+}
+
+
+

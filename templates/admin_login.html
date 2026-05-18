@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_login.css') }}">
+</head>
+
+<script>
+    window.onload = function () {
+        const otpAlert = document.querySelector('.alert.otp');
+        if (otpAlert) {
+            alert(otpAlert.innerText);
+        }
+    };
+</script>
+
+
+<!-- <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const otpAlert = document.querySelector('.alert.otp');
+    if (otpAlert) {
+        alert(otpAlert.innerText);
+    }
+});
+</script> -->
+
+
+<!-- OTP MODAL -->
+<div id="otpModal" class="modal">
+    <div class="modal-content">
+        <h3>🔐 Your OTP</h3>
+        <p id="otpText"></p>
+        <button class="btn-primary" onclick="closeOtpModal()">OK</button>
+    </div>
+</div>
+
+
+<body>
+
+<div class="page-wrapper">
+    
+
+    <!-- LEFT INFO PANEL -->
+    <div class="info-panel">
+        <h1>Welcome back 👋</h1>
+        <p>
+            Securely log in using email OTP passwaord and continue managing admin account.
+        </p>
+
+
+        <!-- Animated feature blocks -->
+        <div class="feature-stack">
+            <div class="feature-card active">⚡ OTP-based secure login</div>
+            <div class="feature-card active">🛡  Fraud-aware transactions</div>
+            <div class="feature-card active">📱 Full payment history access</div>
+        </div>
+
+        <!-- Floating image -->
+        <div class="floating-image">
+            <img src="{{ url_for('static', filename='images/admin_login_img.png') }}"
+                alt="Merchant Services">
+        </div>
+
+
+    </div>
+
+
+    <!-- RIGHT LOGIN FORM -->
+    <div class="container">
+        <!-- TOP RIGHT USER BUTTON -->
+        <div class="top-admin-btn">
+            <a href="{{ url_for('login_page') }}" class="admin-btn">User Login</a>
+        </div>
+ 
+        <h1>🛡 Admin Login</h1>
+        <p class="subtitle">Login with email, password & OTP</p>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+               {% for category, msg in messages %}
+                  {% if category != 'otp' %}
+                    <div class="alert {{ category }}">{{ msg }}</div>
+                  {% endif %}
+               {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+<!-- 
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, msg in messages %}
+                {% if "Valid OTP" in msg or "Enter Valid OTP" in msg %}
+                  <script>
+                   window.addEventListener("load", function () {
+                   shakeOtpInput();
+                   });
+                  </script>
+                {% endif %}
+            {% endfor %}
+        {% endwith %} -->
+
+
+        <form method="post" class="form-card">
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="admin@example.com"
+                required
+                value="{{ email or '' }}"
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                required
+                value="{{ password or '' }}"
+            >
+
+            <button type="submit" class="btn-primary">
+                Send OTP
+            </button>
+
+        </form>
+
+
+        <form method="POST" action="/verify_admin_otp" class="form-card">
+
+            <label>Enter OTP</label>
+            <input type="text" name="otp" placeholder="6-digit OTP">
+
+            <div id="otpTimerBox" class="otp-timer hidden">
+                <div class="timer-ring">
+                    <span id="otpSeconds">60</span>s
+                </div>
+
+                <p class="timer-text">OTP expires in</p>
+
+                <!-- <button
+                    type="submit"
+                    id="resendBtn"
+                    class="resend-btn"
+                    disabled
+                >
+                    Resend OTP
+                </button> -->
+            </div>
+
+
+            <button type="submit" class="btn-primary">
+                Verify & Login
+            </button>
+
+        </form>
+
+        <!-- RESEND OTP FORM (SEPARATE FORM) -->
+        <form method="POST" action="{{ url_for('resend_admin_otp') }}">
+            <button
+                    type="submit"
+                    id="resendBtn"
+                    class="resend-btn"
+                    disabled
+                >
+                    Resend OTP
+                </button>
+        </form>
+
+
+
+        <div class="secondary-action">
+            <span>New Admin?</span>
+            <a href="/admin_register">Create new admin account</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, msg in messages %}
+    {% if category == 'otp' %}
+      <div id="otpData" data-otp="{{ msg }}"></div>
+    {% endif %}
+  {% endfor %}
+{% endwith %}
+
+<script src="{{ url_for('static', filename='javascript/admin_login.js') }}"></script>
+
+<!-- {% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, msg in messages %}
+    {% if session.get("otp_active") %}
+    <script>
+        window.addEventListener("load", function () {
+            startOtpTimer();
+    });
+    </script>
+    {% endif %}
+  {% endfor %}
+{% endwith %} -->
+
+{% if session.get("otp_active") %}
+<script>
+    window.addEventListener("load", startOtpTimer);
+</script>
+{% endif %}
+
+
+
+
+
+<!-- GREEN GLOW ON SUCCESS OTP -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, msg in messages %}
+    {% if "Login successful" in msg %}
+      <script>
+        window.addEventListener("load", function () {
+            const otpInput = document.querySelector("input[name='otp']");
+            if (otpInput) {
+                otpInput.classList.add("otp-success");
+            }
+        });
+      </script>
+    {% endif %}
+  {% endfor %}
+{% endwith %}
+
+<!-- #SHAKE + SOUND ON WRONG OTP -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, msg in messages %}
+    {% if "Valid OTP" in msg or "Enter Valid OTP" in msg %}
+      <script>
+        window.addEventListener("load", function () {
+            shakeOtpInput();
+            document.getElementById("otpErrorSound").play();
+        });
+      </script>
+    {% endif %}
+  {% endfor %}
+{% endwith %}
+
+
+{% if redirect_after_login %}
+<script>
+    window.addEventListener("load", function () {
+        const otpInput = document.querySelector("input[name='otp']");
+
+        if (otpInput) {
+            otpInput.classList.add("otp-success");
+        }
+
+        // ⏳ wait 1 second, then redirect
+        setTimeout(function () {
+            window.location.href = "/dashboard";
+        }, 1000);
+    });
+</script>
+{% endif %}
+
+
+
+
+
+<audio id="otpErrorSound">
+    <source src="{{ url_for('static', filename='sounds/error.mp3') }}" type="audio/mpeg">
+</audio>
+
+<div id="toast" class="toast hidden">OTP resent successfully ✅</div>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, msg in messages %}
+    {% if "OTP sent successfully" in msg %}
+      <script>
+        window.addEventListener("load", showOtpResentToast);
+      </script>
+    {% endif %}
+  {% endfor %}
+{% endwith %}
+
+
+</body>
+</html>

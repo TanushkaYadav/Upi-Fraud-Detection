@@ -1,0 +1,553 @@
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:url("/static/images/user_analytics.png") center/cover no-repeat fixed;
+}
+
+/* DARKER OVERLAY TO FADE BACKGROUND */
+.overlay{
+background:rgba(0,0,0,0.80);
+min-height:100vh;
+padding:50px;
+}
+
+
+/* HEADER */
+
+.analytics-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:40px;
+}
+
+
+
+.analytics-header h1{
+color:white;
+font-size:30px;
+font-weight:700;
+letter-spacing:1px;
+position:relative;
+display:inline-block;
+}
+
+.analytics-header h1::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-12px;
+width:100%;
+height:4px;
+background:#00c6ff;
+border-radius:3px;
+
+animation:floatingUnderline 2.5s ease-in-out infinite;
+}
+
+
+/* Stronger floating animation */
+
+@keyframes floatingUnderline{
+
+0%{
+transform:translateX(0) scaleX(0.9);
+}
+
+25%{
+transform:translateX(12px) scaleX(1.05);
+}
+
+50%{
+transform:translateX(20px) scaleX(1.1);
+}
+
+75%{
+transform:translateX(10px) scaleX(1.03);
+}
+
+100%{
+transform:translateX(0) scaleX(0.9);
+}
+
+}
+
+
+
+.export-btn{
+padding:14px 24px;
+border:none;
+background:#00c6ff;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+font-size:25px;
+}
+
+.export-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(6, 233, 176, 0.45);
+}
+
+
+.logout-btn {
+    background: #ef4444;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 25px;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(255, 152, 0, 0.45);
+}
+
+
+.back-link {
+    background: #0569cd;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 25px;
+    transition: color 0.15s ease;
+}
+
+.back-link:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(21, 129, 246, 0.45);
+}
+
+/* KPI CARDS */
+
+.kpi-container{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+margin-bottom:40px;
+}
+
+.kpi-card{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:14px;
+text-align:center;
+}
+
+.kpi-title{
+color:white;
+font-size:25px;
+}
+
+.kpi-value{
+color:#00e1ff;
+font-size:25px;
+font-weight:bold;
+margin-top:12px;
+}
+
+
+
+/* CHART SECTION */
+
+.chart-container{
+display:flex;
+gap:40px;
+margin-bottom:50px;
+align-items:stretch;
+}
+
+/* .chart-box{
+flex:1;
+background:rgba(255,255,255,0.10);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:14px;
+} */
+
+
+/* PIE CHART BOX (SMALLER WIDTH) */
+.chart-box:first-child{
+flex:0.7;
+background:rgba(255,255,255,0.10);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:14px;
+}
+
+
+/* BAR CHART BOX (BIGGER WIDTH) */
+.chart-box:last-child{
+flex:1.3;
+background:rgba(255,255,255,0.10);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:14px;
+}
+
+/* CHART TITLE */
+
+.chart-box h3{
+color:white;
+font-size:30px;
+margin-bottom:20px;
+text-align:center;
+}
+
+
+/* PIE CHART SIZE (BIGGER) */
+
+.chart-box:first-child .chart-wrapper{
+position:relative;
+height:500px;
+width:100%;
+}
+
+
+/* BAR CHART HEIGHT ONLY */
+
+.chart-box:last-child .chart-wrapper{
+position:relative;
+height:500px;
+width:100%;
+}
+
+
+
+/* CHART SIZE FIX */
+
+.chart-wrapper{
+position:relative;
+height:300px;
+width:100%;
+}
+
+
+
+/* TREND BUTTONS */
+
+.trend-buttons{
+text-align:center;
+margin-bottom:20px;
+}
+
+.trend-buttons button{
+margin-right:10px;
+padding:12px 18px;
+font-size:22px;
+cursor:pointer;
+border:none;
+border-radius:6px;
+background:#00c6ff;
+color:black;
+font-weight:bold;
+}
+
+.trend-buttons button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(3, 215, 144, 0.45);
+}
+
+
+/* TABLE TITLE */
+
+.table-title{
+color:white;
+font-size:30px;
+font-weight:700;
+letter-spacing:1px;
+position:relative;
+display:inline-block;
+}
+
+.table-title::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-12px;
+width:100%;
+height:4px;
+background:#00c6ff;
+border-radius:3px;
+
+animation:floatingUnderline 2.5s ease-in-out infinite;
+}
+
+
+/* Stronger floating animation */
+
+@keyframes floatingUnderline{
+
+0%{
+transform:translateX(0) scaleX(0.9);
+}
+
+25%{
+transform:translateX(12px) scaleX(1.05);
+}
+
+50%{
+transform:translateX(20px) scaleX(1.1);
+}
+
+75%{
+transform:translateX(10px) scaleX(1.03);
+}
+
+100%{
+transform:translateX(0) scaleX(0.9);
+}
+
+}
+
+
+
+
+
+
+
+
+/* TABLE */
+
+.analytics-table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+background:rgba(255,255,255,0.10);
+backdrop-filter:blur(8px);
+font-size:30px;
+border-radius:10px;
+overflow:hidden;
+}
+
+.analytics-table th,
+.analytics-table td{
+padding:22px;
+text-align:center;
+color:white;
+font-size:25px;
+}
+
+.analytics-table th{
+background:rgba(0,0,0,0.55);
+font-size:25px;
+}
+
+.analytics-table tr:hover{
+background:rgba(255,255,255,0.15);
+}
+
+
+
+
+
+
+
+/* PDF MODE */
+
+/* PDF EXPORT MODE */
+
+.pdf-mode{
+background:white !important;
+color:black !important;
+padding:30px;
+font-size:12px;
+width:100%;
+}
+
+/* Hide UI buttons in PDF */
+
+.pdf-mode .export-btn,
+.pdf-mode .logout-btn,
+.pdf-mode .back-link,
+.pdf-mode .trend-buttons{
+display:none !important;
+}
+
+/* Header */
+
+.pdf-mode .analytics-header{
+justify-content:center !important;
+margin-bottom:20px;
+}
+
+.pdf-mode h1{
+font-size:22px !important;
+color:black !important;
+text-align:center;
+}
+
+/* KPI GRID FIX */
+
+.pdf-mode .kpi-container{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-bottom:25px;
+}
+
+.pdf-mode .kpi-card{
+background:#f7f7f7 !important;
+padding:10px;
+border-radius:6px;
+text-align:center;
+}
+
+.pdf-mode .kpi-title{
+font-size:12px;
+color:black !important;
+}
+
+.pdf-mode .kpi-value{
+font-size:16px;
+color:#0a7a8c !important;
+}
+
+/* Charts */
+
+.pdf-mode .chart-container{
+display:block !important;
+}
+
+.pdf-mode canvas{
+display:block;
+margin:20px auto;
+max-width:500px !important;
+}
+
+/* Table */
+
+.pdf-mode table{
+width:100%;
+border-collapse:collapse;
+font-size:11px !important;
+margin-top:20px;
+}
+
+.pdf-mode table th{
+font-size:11px !important;
+background:#e9e9e9 !important;
+color:black !important;
+border:1px solid #ccc !important;
+padding:6px;
+}
+
+.pdf-mode table td{
+border:1px solid #ccc !important;
+font-size:10px !important;
+color:black !important;
+padding:5px;
+text-align:center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* PRINT LAYOUT FOR PDF */
+
+@media print {
+
+body{
+background:white !important;
+margin:0;
+padding:0;
+}
+
+.overlay{
+background:white !important;
+color:black !important;
+}
+
+/* Hide buttons */
+
+.export-btn,
+.trend-buttons{
+display:none !important;
+}
+
+/* Header */
+
+.analytics-header{
+justify-content:center;
+margin-bottom:20px;
+}
+
+.analytics-header h1{
+color:black !important;
+font-size:32px !important;
+}
+
+
+/* Charts layout for PDF */
+
+.chart-container{
+display:block !important;
+width:100%;
+}
+
+.chart-box{
+width:100% !important;
+margin-bottom:25px;
+background:white !important;
+box-shadow:none !important;
+}
+
+/* Chart size */
+
+.chart-wrapper{
+height:300px !important;
+}
+
+/* Table */
+
+.analytics-table{
+width:100%;
+font-size:14px !important;
+background:white !important;
+}
+
+.analytics-table th,
+.analytics-table td{
+color:black !important;
+padding:8px !important;
+border:1px solid #ccc;
+}
+
+/* Prevent table breaking */
+
+.analytics-table tr{
+page-break-inside:avoid;
+}
+
+/* Page margins */
+
+@page{
+size:A4;
+margin:15mm;
+}
+
+}
